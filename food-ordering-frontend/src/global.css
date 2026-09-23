@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+ 
+@layer base {
+  :root {
+    /* Munchmap brand theme
+       Sunshine #ffc926 · Cream #f3e8cc · Crisp Carrot #f96015
+       Tomato Burst #d52518 · Forest Green #18542a · Kiwi #9abc05 */
+    --background: 43 45% 98%;
+    --foreground: 138 40% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 138 40% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 138 40% 12%;
+
+    --primary: 19.7 95% 52.9%; /* Crisp Carrot */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 43.1 61.9% 87.6%; /* Cream */
+    --secondary-foreground: 138 55.6% 21.2%; /* Forest Green */
+
+    --muted: 43 40% 94%;
+    --muted-foreground: 138 15% 35%;
+
+    --accent: 45.1 100% 57.5%; /* Sunshine */
+    --accent-foreground: 138 55.6% 21.2%; /* Forest Green */
+
+    --destructive: 4.1 79.7% 46.5%; /* Tomato Burst */
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 43 30% 88%;
+    --input: 43 30% 88%;
+    --ring: 19.7 95% 52.9%; /* Crisp Carrot */
+
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 138 45% 7%;
+    --foreground: 43 45% 96%;
+
+    --card: 138 40% 10%;
+    --card-foreground: 43 45% 96%;
+
+    --popover: 138 40% 10%;
+    --popover-foreground: 43 45% 96%;
+
+    --primary: 19.7 95% 52.9%; /* Crisp Carrot */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 138 30% 16%;
+    --secondary-foreground: 43 45% 96%;
+
+    --muted: 138 25% 16%;
+    --muted-foreground: 43 20% 70%;
+
+    --accent: 45.1 90% 50%; /* Sunshine, slightly deeper for dark bg */
+    --accent-foreground: 138 55.6% 12%;
+
+    --destructive: 4.1 70% 40%; /* Tomato Burst */
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 138 25% 18%;
+    --input: 138 25% 18%;
+    --ring: 19.7 95% 52.9%;
+  }
+}
+ 
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    /* Respect the iPhone notch/home-indicator and Android gesture bars.
+       viewport-fit=cover in index.html is what makes these resolve to a
+       real value instead of 0 on iOS Safari. */
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+}
+
+@layer utilities {
+  .pt-safe {
+    padding-top: env(safe-area-inset-top);
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .mb-safe {
+    margin-bottom: env(safe-area-inset-bottom);
+  }
+}
